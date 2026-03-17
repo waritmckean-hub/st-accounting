@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCF Accounting — Stronger Together</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b27;--bg3:#1e2636;--bg4:#263147;
+  --border:#2a3650;--border2:#3a4f6a;
+  --text:#dde4f0;--text2:#8ba0c0;--text3:#4f6080;
+  --accent:#4f8ef7;--accent2:#1d4ed8;
+  --green:#22c55e;--green2:#15803d;--green-bg:rgba(34,197,94,.12);
+  --red:#f87171;--red2:#dc2626;--red-bg:rgba(248,113,113,.12);
+  --amber:#f59e0b;--amber-bg:rgba(245,158,11,.12);
+  --purple:#a78bfa;--purple-bg:rgba(167,139,250,.12);
+  --teal:#2dd4bf;--teal-bg:rgba(45,212,191,.12);
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'Noto Sans Thai',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:13px;height:100vh;overflow:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.shell{display:flex;height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:224px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.logo{padding:18px 16px 14px;border-bottom:1px solid var(--border)}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-name{font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1.2}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:.5px;margin-top:2px}
+.nav-section{padding:6px 0}
+.nav-lbl{font-size:9px;color:var(--text3);padding:8px 16px 3px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 16px;font-size:12px;cursor:pointer;color:var(--text2);transition:all .12s;position:relative;border-left:2px solid transparent}
+.nav-item:hover{background:var(--bg3);color:var(--text);border-left-color:var(--border2)}
+.nav-item.on{background:rgba(79,142,247,.1);color:var(--accent);border-left-color:var(--accent)}
+.nav-icon{font-size:13px;width:16px;text-align:center;flex-shrink:0}
+.sidebar-foot{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border)}
+.fund-badge{display:inline-block;background:rgba(79,142,247,.15);color:var(--accent);border:1px solid rgba(79,142,247,.3);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;margin-top:4px}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar h1{font-size:15px;font-weight:600}
+.topbar-r{display:flex;gap:8px;align-items:center}
+.period-pill{font-size:10px;color:var(--text3);background:var(--bg3);border:1px solid var(--border);padding:3px 10px;border-radius:20px}
+.content{flex:1;overflow-y:auto;padding:18px 20px}
+.page{display:none}.page.on{display:block}
+
+/* BUTTONS */
+.btn{padding:6px 13px;border-radius:7px;border:1px solid var(--border2);background:transparent;font-size:11px;cursor:pointer;color:var(--text2);font-family:var(--sans);transition:all .12s;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--bg3);color:var(--text)}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-p:hover{background:var(--accent2);border-color:var(--accent2)}
+.btn-g{border-color:transparent;color:var(--text3)}.btn-g:hover{background:var(--bg3);color:var(--text2);border-color:var(--border)}
+.btn-sm{padding:3px 8px;font-size:10px}
+.btn-warn{background:var(--amber-bg);color:var(--amber);border-color:rgba(245,158,11,.3)}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px;margin-bottom:14px}
+.card-h{font-size:11px;font-weight:700;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;letter-spacing:.5px}
+.card-h .sub{font-size:10px;font-weight:400;color:var(--text3);text-transform:none;letter-spacing:0}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;position:relative;overflow:hidden}
+.mc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.mc.bl::after{background:linear-gradient(90deg,var(--accent),var(--purple))}
+.mc.gr::after{background:linear-gradient(90deg,var(--green),#4ade80)}
+.mc.re::after{background:linear-gradient(90deg,var(--red),#fb923c)}
+.mc.am::after{background:linear-gradient(90deg,var(--amber),#fde68a)}
+.mc.pu::after{background:linear-gradient(90deg,var(--purple),var(--teal))}
+.mc-l{font-size:10px;color:var(--text3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.mc-v{font-size:20px;font-weight:700;font-family:var(--mono);line-height:1.1}
+.mc-s{font-size:10px;color:var(--text3);margin-top:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:7px 10px;font-size:10px;color:var(--text3);font-weight:700;border-bottom:1px solid var(--border);background:var(--bg3);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.td-r{text-align:right}.td-c{text-align:center}
+.td-mono{font-family:var(--mono);font-size:11px}
+.td-code{font-family:var(--mono);font-size:10px;color:var(--text3)}
+.td-bold{font-weight:600}
+tfoot tr td{font-weight:700;background:var(--bg3);border-top:1px solid var(--border2)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.b-asset{background:rgba(79,142,247,.15);color:var(--accent)}
+.b-liab{background:var(--red-bg);color:var(--red)}
+.b-fund{background:var(--purple-bg);color:var(--purple)}
+.b-inc{background:var(--green-bg);color:var(--green)}
+.b-exp{background:var(--amber-bg);color:var(--amber)}
+.b-tag{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.b-proj{background:var(--teal-bg);color:var(--teal)}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:800;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.modal-sm{width:520px;max-width:96vw}
+.modal-md{width:700px;max-width:96vw}
+.modal-lg{width:920px;max-width:98vw}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mh h2{font-size:15px;font-weight:600}
+.mclose{background:none;border:none;color:var(--text3);cursor:pointer;font-size:17px;padding:2px 5px}.mclose:hover{color:var(--text)}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* FORMS */
+.frow{display:grid;gap:10px;margin-bottom:10px}
+.frow.c2{grid-template-columns:1fr 1fr}
+.frow.c3{grid-template-columns:1fr 1fr 1fr}
+.frow.c4{grid-template-columns:1fr 1fr 1fr 1fr}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.fg input,.fg select,.fg textarea{background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:7px 10px;font-size:12px;color:var(--text);font-family:var(--sans);outline:none;transition:border-color .12s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg select option{background:var(--bg3)}
+.fhint{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* JOURNAL ENTRY GRID */
+.je-grid{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.je-gh{display:grid;grid-template-columns:140px 1fr 120px 120px 32px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.je-gh div{padding:6px 8px;font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.je-gh div.r{text-align:right}
+.je-row{display:grid;grid-template-columns:140px 1fr 120px 120px 32px;border-bottom:1px solid var(--border);align-items:center}
+.je-row:last-child{border-bottom:none}
+.je-cell{padding:5px 6px}
+.je-cell select,.je-cell input{background:transparent;border:none;color:var(--text);font-size:12px;font-family:var(--sans);outline:none;width:100%}
+.je-cell select:focus,.je-cell input:focus{background:var(--bg3);border-radius:4px}
+.je-cell input.mn{font-family:var(--mono);font-size:11px}
+.je-foot{display:grid;grid-template-columns:140px 1fr 120px 120px 32px;background:var(--bg3);border-top:1px solid var(--border2)}
+.je-foot div{padding:7px 8px;font-size:11px;font-family:var(--mono);font-weight:600}
+.je-foot div.r{text-align:right}
+.add-je-row{width:100%;padding:6px;background:transparent;border:none;color:var(--text3);cursor:pointer;font-size:11px;font-family:var(--sans)}
+.add-je-row:hover{background:var(--bg3);color:var(--accent)}
+.bal-ok{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:7px;font-size:11px;font-weight:600;background:var(--green-bg);color:var(--green);border:1px solid rgba(34,197,94,.25);margin-top:8px}
+.bal-err{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:7px;font-size:11px;font-weight:600;background:var(--red-bg);color:var(--red);border:1px solid rgba(248,113,113,.25);margin-top:8px}
+
+/* FINANCIAL STATEMENT */
+.fs-title{font-size:10px;font-weight:700;color:var(--text3);padding:8px 0 6px;border-bottom:1px solid var(--border);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.fs-row{display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.03)}
+.fs-row.ind{padding-left:18px;color:var(--text2)}
+.fs-row.ind2{padding-left:36px;color:var(--text3)}
+.fs-row.sub{font-weight:600;padding-left:18px;border-top:1px solid var(--border);margin-top:3px}
+.fs-row.tot{font-weight:700;font-size:13px;background:var(--bg3);padding:8px 12px;border-radius:7px;margin-top:7px}
+.fs-row.tot.ok{background:var(--green-bg);color:var(--green)}
+.fs-row.tot.dn{background:var(--red-bg);color:var(--red)}
+.fs-num{font-family:var(--mono);font-size:11px}
+.fs-sec{margin-bottom:16px}
+
+/* LEDGER */
+.ldg-row{display:grid;grid-template-columns:90px 1fr 110px 110px 120px;gap:0;padding:7px 10px;border-bottom:1px solid var(--border);font-size:11px;align-items:start}
+.ldg-row:hover{background:rgba(255,255,255,.02)}
+.ldg-head{background:var(--bg3);font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.ldg-total{background:var(--bg3);font-weight:700;border-top:1px solid var(--border2)}
+
+/* PETTY CASH */
+.pc-row{display:grid;grid-template-columns:90px 1fr 110px 100px 100px 90px 110px;gap:0;padding:7px 10px;border-bottom:1px solid var(--border);font-size:11px;align-items:center}
+.pc-row:hover{background:rgba(255,255,255,.02)}
+.pc-head{background:var(--bg3);font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+
+/* EXPENSE REPORT */
+.er-row{display:grid;grid-template-columns:80px 100px 1fr 80px 100px 80px;gap:0;padding:7px 10px;border-bottom:1px solid var(--border);font-size:11px;align-items:center}
+.er-head{background:var(--bg3);font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:10px 16px;border-radius:9px;font-size:12px;z-index:9999;display:none;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.toast.ok{border-color:var(--green2);color:var(--green)}
+.toast.err{border-color:var(--red2);color:var(--red)}
+
+/* PRINT */
+@media print{
+  .sidebar,.topbar,.btn,.overlay,.toast{display:none!important}
+  body,.main,.shell{background:#fff!important;color:#000!important;height:auto;overflow:visible}
+  .content{overflow:visible}
+  .card{border:1px solid #ccc!important;background:#fff!important;page-break-inside:avoid}
+  td,th{color:#000!important;background:#fff!important;border-color:#ccc!important}
+  .fs-row{color:#000!important}.fs-row.tot{background:#f5f5f5!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ══ SIDEBAR ══ -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-row">
+      <div class="logo-icon">🤝</div>
+      <div>
+        <div class="logo-name">FCF Accounting</div>
+        <div class="logo-sub">Foundation System</div>
+      </div>
+    </div>
+    <div class="fund-badge">Stronger Together</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-lbl">ภาพรวม</div>
+    <div class="nav-item on" onclick="nav('dashboard',this)"><span class="nav-icon">⊞</span>แดชบอร์ด</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-lbl">บัญชี</div>
+    <div class="nav-item" onclick="nav('coa',this)"><span class="nav-icon">📋</span>ผังบัญชี (CoA)</div>
+    <div class="nav-item" onclick="nav('journal',this)"><span class="nav-icon">📝</span>บันทึกรายการ (JE)</div>
+    <div class="nav-item" onclick="nav('ledger',this)"><span class="nav-icon">📒</span>บัญชีแยกประเภท</div>
+    <div class="nav-item" onclick="nav('trialbal',this)"><span class="nav-icon">⚖</span>งบทดลอง</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-lbl">งบการเงิน</div>
+    <div class="nav-item" onclick="nav('income',this)"><span class="nav-icon">📊</span>งบรายรับ-รายจ่าย</div>
+    <div class="nav-item" onclick="nav('balance',this)"><span class="nav-icon">🏛</span>งบดุล</div>
+    <div class="nav-item" onclick="nav('cashflow',this)"><span class="nav-icon">💧</span>งบกระแสเงินสด</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-lbl">มูลนิธิ</div>
+    <div class="nav-item" onclick="nav('expenses',this)"><span class="nav-icon">🧾</span>ใบรายงานค่าใช้จ่าย</div>
+    <div class="nav-item" onclick="nav('pettycash',this)"><span class="nav-icon">💼</span>เงินสำรองจ่าย</div>
+    <div class="nav-item" onclick="nav('projects',this)"><span class="nav-icon">📁</span>โครงการ / Project</div>
+  </div>
+
+  <div class="sidebar-foot">
+    <div style="font-size:11px;color:var(--text2);font-weight:600">Stronger Together</div>
+    <div style="font-size:10px;color:var(--text3);margin-top:2px">General Fund · Sep 2025</div>
+    <div style="font-size:10px;color:var(--text3)">รายงานให้ FCF</div>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+  <div class="topbar">
+    <h1 id="ptitle">แดชบอร์ด</h1>
+    <div class="topbar-r">
+      <div class="period-pill" id="period-pill">Sep 2025</div>
+      <button class="btn" onclick="window.print()">🖨 พิมพ์</button>
+      <button class="btn btn-p" id="main-action" onclick="openJEModal()">+ บันทึกรายการ</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+<!-- ══ DASHBOARD ══ -->
+<div class="page on" id="page-dashboard">
+  <div class="metrics" style="grid-template-columns:repeat(5,1fr)">
+    <div class="mc bl"><div class="mc-l">เงินที่ได้รับจาก FCF</div><div class="mc-v" id="d-received">฿0</div><div class="mc-s">Total Funds Requested</div></div>
+    <div class="mc gr"><div class="mc-l">ค่าใช้จ่ายทั้งหมด</div><div class="mc-v" id="d-expense">฿0</div><div class="mc-s">Total Expenses</div></div>
+    <div class="mc am"><div class="mc-l">โอนคืน FCF</div><div class="mc-v" id="d-return">฿0</div><div class="mc-s">Transferring Back</div></div>
+    <div class="mc re"><div class="mc-l">สำรองจ่ายค้างอยู่</div><div class="mc-v" id="d-advance">฿0</div><div class="mc-s">Outstanding Advances</div></div>
+    <div class="mc pu"><div class="mc-l">ยอดเงินสดคงเหลือ</div><div class="mc-v" id="d-cash">฿0</div><div class="mc-s">Cash on Hand</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h">ค่าใช้จ่ายแยกตามหมวด <span class="sub" id="exp-cat-total"></span></div>
+      <div id="cat-bars"></div>
+    </div>
+    <div class="card">
+      <div class="card-h">รายการล่าสุด <span class="sub" id="je-total-count"></span></div>
+      <div id="recent-je"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">สรุปยอดโครงการ</div>
+    <div id="proj-summary"></div>
+  </div>
+</div>
+
+<!-- ══ CHART OF ACCOUNTS ══ -->
+<div class="page" id="page-coa">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:11px;color:var(--text3)">ผังบัญชีมาตรฐาน FCF — รหัสตามระบบ 5xxx สำหรับค่าใช้จ่าย</div>
+    <button class="btn btn-p" onclick="openCoaModal()">+ เพิ่มบัญชี</button>
+  </div>
+  <div class="card"><div id="coa-tree"></div></div>
+</div>
+
+<!-- ══ JOURNAL ENTRIES ══ -->
+<div class="page" id="page-journal">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="display:flex;gap:8px">
+      <select id="je-filter-proj" style="background:var(--bg2);border:1px solid var(--border2);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--sans);font-size:11px" onchange="renderJEList()">
+        <option value="">ทุกโครงการ</option>
+      </select>
+    </div>
+    <button class="btn btn-p" onclick="openJEModal()">+ บันทึกรายการ</button>
+  </div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>วันที่</th><th>เลขที่</th><th>โครงการ</th><th>คำอธิบาย</th><th class="td-c">บรรทัด</th><th class="td-r">Dr.</th><th class="td-r">Cr.</th><th></th></tr></thead>
+        <tbody id="je-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LEDGER ══ -->
+<div class="page" id="page-ledger">
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+    <select id="ldg-sel" style="background:var(--bg2);border:1px solid var(--border2);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--sans);font-size:11px;min-width:280px" onchange="renderLedger()">
+      <option value="">— เลือกบัญชี —</option>
+    </select>
+    <div id="ldg-type-badge"></div>
+  </div>
+  <div class="card" id="ldg-card">
+    <div class="card-h" id="ldg-title">บัญชีแยกประเภท</div>
+    <div id="ldg-content"></div>
+  </div>
+</div>
+
+<!-- ══ TRIAL BALANCE ══ -->
+<div class="page" id="page-trialbal">
+  <div class="card">
+    <div class="card-h">งบทดลอง (Trial Balance) <span class="sub">ณ 30 กันยายน 2568</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>รหัส</th><th>ชื่อบัญชี</th><th>ประเภท</th><th class="td-r">เดบิต (฿)</th><th class="td-r">เครดิต (฿)</th></tr></thead>
+        <tbody id="tb-body"></tbody>
+        <tfoot id="tb-foot"></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ INCOME STATEMENT ══ -->
+<div class="page" id="page-income">
+  <div class="card">
+    <div style="text-align:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <div style="font-size:15px;font-weight:700">Stronger Together — General Fund</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:3px">งบรายรับ-รายจ่าย (Statement of Activities)</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px">For the month ended September 30, 2025</div>
+    </div>
+    <div id="income-stmt"></div>
+  </div>
+</div>
+
+<!-- ══ BALANCE SHEET ══ -->
+<div class="page" id="page-balance">
+  <div class="card">
+    <div style="text-align:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <div style="font-size:15px;font-weight:700">Stronger Together — General Fund</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:3px">งบดุล (Statement of Financial Position)</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px">As of September 30, 2025</div>
+    </div>
+    <div class="g2" id="bs-content"></div>
+  </div>
+</div>
+
+<!-- ══ CASH FLOW ══ -->
+<div class="page" id="page-cashflow">
+  <div class="card">
+    <div style="text-align:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <div style="font-size:15px;font-weight:700">Stronger Together — General Fund</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:3px">งบกระแสเงินสด (Cash Flow Statement)</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px">For the month ended September 30, 2025</div>
+    </div>
+    <div id="cf-stmt"></div>
+  </div>
+</div>
+
+<!-- ══ EXPENSE REPORT ══ -->
+<div class="page" id="page-expenses">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="display:flex;gap:8px">
+      <select id="er-filter-cat" style="background:var(--bg2);border:1px solid var(--border2);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--sans);font-size:11px" onchange="renderExpenseReport()">
+        <option value="">ทุกหมวด</option>
+      </select>
+      <select id="er-filter-proj" style="background:var(--bg2);border:1px solid var(--border2);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--sans);font-size:11px" onchange="renderExpenseReport()">
+        <option value="">ทุกโครงการ</option>
+      </select>
+    </div>
+    <button class="btn btn-p" onclick="openExpenseModal()">+ บันทึกค่าใช้จ่าย</button>
+  </div>
+  <div class="card" style="margin-bottom:10px" id="er-summary-card">
+    <div class="card-h">สรุปยอดตามหมวด (Category Summary)</div>
+    <div id="er-summary"></div>
+  </div>
+  <div class="card">
+    <div class="card-h">รายการค่าใช้จ่ายทั้งหมด <span class="sub" id="er-count"></span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>วันที่</th><th>รหัส/หมวด</th><th>Description / ลักษณะ</th><th class="td-r">จำนวน (฿)</th><th>Details</th><th>Receipts</th><th>JE อ้างอิง</th></tr>
+        </thead>
+        <tbody id="er-tbody"></tbody>
+        <tfoot><tr><td colspan="3" class="td-bold">รวมทั้งหมด</td><td class="td-r td-mono td-bold" id="er-total">฿0</td><td colspan="3"></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PETTY CASH ══ -->
+<div class="page" id="page-pettycash">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-bottom:0;flex:1;margin-right:12px">
+      <div class="mc bl" style="margin-bottom:0"><div class="mc-l">สำรองจ่ายทั้งหมด</div><div class="mc-v" id="pc-total">฿0</div></div>
+      <div class="mc re" style="margin-bottom:0"><div class="mc-l">ค่าใช้จ่ายจริง</div><div class="mc-v" id="pc-spent">฿0</div></div>
+      <div class="mc am" style="margin-bottom:0"><div class="mc-l">คืนแล้ว</div><div class="mc-v" id="pc-returned">฿0</div></div>
+      <div class="mc gr" style="margin-bottom:0"><div class="mc-l">ยอดค้างคืน</div><div class="mc-v" id="pc-outstanding">฿0</div></div>
+    </div>
+    <button class="btn btn-p" onclick="openPCModal()">+ เพิ่มสำรองจ่าย</button>
+  </div>
+  <div class="card">
+    <div class="card-h">ระบบเงินสำรองจ่าย (Petty Cash / Advance)</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>ผู้รับเงิน</th><th>วัตถุประสงค์</th><th class="td-r">จำนวนที่ยืม</th><th class="td-r">ค่าใช้จ่ายจริง</th><th class="td-r">คืน</th><th>วันที่ยืม</th><th>วันที่คืน</th><th>สถานะ</th></tr></thead>
+        <tbody id="pc-tbody"></tbody>
+        <tfoot><tr>
+          <td colspan="2" class="td-bold">รวม</td>
+          <td class="td-r td-mono td-bold" id="pc-foot-adv">฿0</td>
+          <td class="td-r td-mono td-bold" id="pc-foot-sp">฿0</td>
+          <td class="td-r td-mono td-bold" id="pc-foot-ret">฿0</td>
+          <td colspan="3"></td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROJECTS ══ -->
+<div class="page" id="page-projects">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:11px;color:var(--text3)">ติดตามค่าใช้จ่ายแยกตามโครงการ</div>
+    <button class="btn btn-p" onclick="openProjModal()">+ เพิ่มโครงการ</button>
+  </div>
+  <div id="proj-cards"></div>
+</div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ══ MODAL: JOURNAL ENTRY ══ -->
+<div class="overlay" id="ov-je">
+<div class="modal modal-lg">
+  <div class="mh">
+    <h2>บันทึกรายการบัญชี (Journal Entry)</h2>
+    <button class="mclose" onclick="closeOv('ov-je')">✕</button>
+  </div>
+  <div class="frow c4">
+    <div class="fg"><label>วันที่</label><input type="date" id="je-date"></div>
+    <div class="fg"><label>เลขที่ JE</label><input type="text" id="je-ref" readonly style="color:var(--text3)"></div>
+    <div class="fg"><label>โครงการ</label><select id="je-proj"><option value="">— เลือก —</option></select></div>
+    <div class="fg"><label>ประเภท</label>
+      <select id="je-type">
+        <option value="general">General</option>
+        <option value="expense">Expense</option>
+        <option value="income">Income / Receipt</option>
+        <option value="advance">Advance / สำรองจ่าย</option>
+        <option value="return">Return / คืนเงิน FCF</option>
+        <option value="payroll">Payroll / ค่าตอบแทน</option>
+        <option value="adjust">Adjustment</option>
+      </select>
+    </div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label>คำอธิบาย (Description)</label><input type="text" id="je-desc" placeholder="เช่น Volunteer wages - Sep 2025 (ออย, เบียร์, มีนา)"></div>
+  </div>
+  <div style="font-size:10px;color:var(--text3);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">รายการ Debit / Credit</div>
+  <div class="je-grid" id="je-grid-wrap">
+    <div class="je-gh"><div>รหัสบัญชี</div><div>ชื่อบัญชี / คำอธิบาย</div><div class="r">Debit (Dr.)</div><div class="r">Credit (Cr.)</div><div></div></div>
+    <div id="je-lines"></div>
+    <button class="add-je-row" onclick="addJELine()">＋ เพิ่มบรรทัด</button>
+    <div class="je-foot" id="je-foot">
+      <div></div><div style="font-size:10px;color:var(--text3)">รวม</div>
+      <div class="r" id="jf-dr">฿0</div><div class="r" id="jf-cr">฿0</div><div></div>
+    </div>
+  </div>
+  <div id="je-bal-ind"></div>
+  <div class="mfoot">
+    <button class="btn" onclick="closeOv('ov-je')">ยกเลิก</button>
+    <button class="btn btn-p" onclick="saveJE()">บันทึกรายการ</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ MODAL: EXPENSE (quick) ══ -->
+<div class="overlay" id="ov-expense">
+<div class="modal modal-md">
+  <div class="mh">
+    <h2>บันทึกค่าใช้จ่าย (สร้าง JE อัตโนมัติ)</h2>
+    <button class="mclose" onclick="closeOv('ov-expense')">✕</button>
+  </div>
+  <div class="frow c3">
+    <div class="fg"><label>วันที่</label><input type="date" id="exp-date"></div>
+    <div class="fg"><label>หมวด (Category Code)</label><select id="exp-cat"></select></div>
+    <div class="fg"><label>โครงการ</label><select id="exp-proj"><option value="">General</option></select></div>
+  </div>
+  <div class="frow c2">
+    <div class="fg"><label>Description / ลักษณะ</label><input type="text" id="exp-desc" placeholder="เช่น Gas for food distribution event"></div>
+    <div class="fg"><label>จำนวน (฿)</label><input type="number" id="exp-amount" placeholder="0" min="0" oninput="updateExpPreview()"></div>
+  </div>
+  <div class="frow c3">
+    <div class="fg"><label>จ่ายจาก</label>
+      <select id="exp-from" onchange="updateExpPreview()">
+        <option value="1100">1100 - เงินสด</option>
+        <option value="1101">1101 - เงินฝากธนาคาร</option>
+        <option value="2100">2100 - เจ้าหนี้ (ค้างจ่าย)</option>
+      </select>
+    </div>
+    <div class="fg"><label>Details (ผู้รับ/สลิป)</label><input type="text" id="exp-details" placeholder="เช่น แทน, 1 สลิป"></div>
+    <div class="fg"><label>Receipts</label><input type="text" id="exp-receipts" placeholder="เช่น 2 บิล"></div>
+  </div>
+  <div style="background:var(--bg3);border-radius:8px;padding:11px;margin-top:4px;font-size:11px" id="exp-preview">
+    <div style="font-weight:700;color:var(--text3);margin-bottom:5px;font-size:10px;text-transform:uppercase">JE Preview</div>
+    <div id="exp-preview-lines"></div>
+  </div>
+  <div class="mfoot">
+    <button class="btn" onclick="closeOv('ov-expense')">ยกเลิก</button>
+    <button class="btn btn-p" onclick="saveExpense()">บันทึก</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ MODAL: PETTY CASH ══ -->
+<div class="overlay" id="ov-pc">
+<div class="modal modal-md">
+  <div class="mh">
+    <h2>บันทึกเงินสำรองจ่าย (Advance)</h2>
+    <button class="mclose" onclick="closeOv('ov-pc')">✕</button>
+  </div>
+  <div class="frow c2">
+    <div class="fg"><label>ผู้รับเงินสำรอง</label><input type="text" id="pc-person" placeholder="เช่น พี่ปุ๊ก, อ.แทน"></div>
+    <div class="fg"><label>วัตถุประสงค์</label><input type="text" id="pc-purpose" placeholder="เช่น สำรองจ่าย RICD ลาว"></div>
+  </div>
+  <div class="frow c3">
+    <div class="fg"><label>จำนวนสำรอง (฿)</label><input type="number" id="pc-adv" placeholder="0" min="0"></div>
+    <div class="fg"><label>ค่าใช้จ่ายจริง (฿)</label><input type="number" id="pc-spent-inp" placeholder="0" min="0"></div>
+    <div class="fg"><label>คืนเงิน (฿)</label><input type="number" id="pc-ret-inp" placeholder="0" min="0"></div>
+  </div>
+  <div class="frow c2">
+    <div class="fg"><label>วันที่สำรอง</label><input type="date" id="pc-date-adv"></div>
+    <div class="fg"><label>วันที่คืน</label><input type="date" id="pc-date-ret"></div>
+  </div>
+  <div class="mfoot">
+    <button class="btn" onclick="closeOv('ov-pc')">ยกเลิก</button>
+    <button class="btn btn-p" onclick="savePC()">บันทึก</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ MODAL: ADD ACCOUNT ══ -->
+<div class="overlay" id="ov-coa">
+<div class="modal modal-sm">
+  <div class="mh"><h2>เพิ่ม / แก้ไขบัญชี</h2><button class="mclose" onclick="closeOv('ov-coa')">✕</button></div>
+  <div class="frow c2">
+    <div class="fg"><label>รหัสบัญชี</label><input type="text" id="coa-code" placeholder="เช่น 5240"></div>
+    <div class="fg"><label>ประเภท</label>
+      <select id="coa-type">
+        <option value="1">1 - Asset (สินทรัพย์)</option>
+        <option value="2">2 - Liability (หนี้สิน)</option>
+        <option value="3">3 - Fund / Equity</option>
+        <option value="4">4 - Income (รายรับ)</option>
+        <option value="5" selected>5 - Expense (ค่าใช้จ่าย)</option>
+      </select>
+    </div>
+  </div>
+  <div class="frow c2">
+    <div class="fg"><label>ชื่อบัญชี (EN)</label><input type="text" id="coa-en" placeholder="Supplies - General"></div>
+    <div class="fg"><label>ชื่อบัญชี (TH)</label><input type="text" id="coa-th" placeholder="อุปกรณ์ - ทั่วไป"></div>
+  </div>
+  <div class="frow c2">
+    <div class="fg"><label>Opening Balance (฿)</label><input type="number" id="coa-opening" value="0"></div>
+    <div class="fg"><label>หมายเหตุ</label><input type="text" id="coa-note" placeholder=""></div>
+  </div>
+  <div class="mfoot">
+    <button class="btn" onclick="closeOv('ov-coa')">ยกเลิก</button>
+    <button class="btn btn-p" onclick="saveCoA()">บันทึก</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ MODAL: PROJECT ══ -->
+<div class="overlay" id="ov-proj">
+<div class="modal modal-sm">
+  <div class="mh"><h2>เพิ่มโครงการ</h2><button class="mclose" onclick="closeOv('ov-proj')">✕</button></div>
+  <div class="frow">
+    <div class="fg"><label>ชื่อโครงการ (EN)</label><input type="text" id="proj-name-en" placeholder="เช่น RICD, Laos Trip, BYS Training"></div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label>ชื่อโครงการ (TH)</label><input type="text" id="proj-name-th" placeholder="เช่น โครงการ RICD"></div>
+  </div>
+  <div class="frow c2">
+    <div class="fg"><label>งบประมาณ (฿)</label><input type="number" id="proj-budget" placeholder="0" min="0"></div>
+    <div class="fg"><label>สี</label>
+      <select id="proj-color">
+        <option value="var(--accent)">น้ำเงิน</option>
+        <option value="var(--green)">เขียว</option>
+        <option value="var(--amber)">เหลือง</option>
+        <option value="var(--purple)">ม่วง</option>
+        <option value="var(--teal)">เขียวน้ำทะเล</option>
+        <option value="var(--red)">แดง</option>
+      </select>
+    </div>
+  </div>
+  <div class="mfoot">
+    <button class="btn" onclick="closeOv('ov-proj')">ยกเลิก</button>
+    <button class="btn btn-p" onclick="saveProject()">บันทึก</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ MODAL: VIEW JE ══ -->
+<div class="overlay" id="ov-je-view">
+<div class="modal modal-md">
+  <div class="mh"><h2 id="je-view-title">รายละเอียด JE</h2><button class="mclose" onclick="closeOv('ov-je-view')">✕</button></div>
+  <div id="je-view-body"></div>
+  <div class="mfoot"><button class="btn" onclick="closeOv('ov-je-view')">ปิด</button></div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════ DATA ═══════════════
+var DB = {
+  accounts: [
+    // ASSETS
+    {code:'1100',type:1,en:'Cash on Hand',th:'เงินสด',opening:0,note:'เงินสดในมือ'},
+    {code:'1101',type:1,en:'Bank Account - SCB',th:'เงินฝากธนาคาร SCB',opening:0,note:''},
+    {code:'1102',type:1,en:'FCF Funds Received',th:'เงินที่รับจาก FCF',opening:0,note:'Total Funds Requested Sep 2025'},
+    {code:'1200',type:1,en:'Petty Cash Advances',th:'เงินสำรองจ่ายค้างรับ',opening:0,note:'Outstanding advances to staff'},
+    // LIABILITIES
+    {code:'2100',type:2,en:'Accounts Payable',th:'เจ้าหนี้',opening:0,note:''},
+    {code:'2200',type:2,en:'FCF Return Payable',th:'เงินที่ต้องโอนคืน FCF',opening:0,note:'Amount Transferring Back'},
+    // FUND / EQUITY
+    {code:'3100',type:3,en:'Unrestricted Fund',th:'กองทุนทั่วไป',opening:0,note:'General Fund'},
+    {code:'3200',type:3,en:'Restricted Fund - RICD',th:'กองทุน RICD',opening:0,note:''},
+    {code:'3300',type:3,en:'Restricted Fund - Mission',th:'กองทุนมิชชัน',opening:0,note:''},
+    // INCOME
+    {code:'4100',type:4,en:'FCF Grant Income',th:'รายรับจาก FCF',opening:0,note:''},
+    {code:'4200',type:4,en:'Donation - Germany',th:'เงินบริจาคจากเยอรมัน',opening:0,note:'Personal support from Germany'},
+    {code:'4900',type:4,en:'Other Income',th:'รายรับอื่นๆ',opening:0,note:''},
+    // EXPENSES (5xxx - FCF standard codes)
+    {code:'5030',type:5,en:'Accommodation - Staff & Volunteers',th:'ที่พัก - พนักงานและอาสาสมัคร',opening:0,note:'Hotel, guesthouse'},
+    {code:'5085',type:5,en:'Transportation - Airlines, Taxis, Fares',th:'ค่าเดินทาง - เครื่องบิน, แท็กซี่',opening:0,note:''},
+    {code:'5087',type:5,en:'Travel - Meals',th:'ค่าเดินทาง - อาหาร',opening:0,note:'Food during travel'},
+    {code:'5100',type:5,en:'Food - Staff',th:'อาหาร - พนักงาน',opening:0,note:'Team lunch, coffee'},
+    {code:'5155',type:5,en:'Office Supplies',th:'อุปกรณ์สำนักงาน',opening:0,note:'Paper, stamps, etc.'},
+    {code:'5160',type:5,en:'Postage and Delivery',th:'ไปรษณีย์และพัสดุ',opening:0,note:''},
+    {code:'5165',type:5,en:'Photocopy, Duplicating, Printing',th:'ถ่ายเอกสาร, สิ่งตีพิมพ์',opening:0,note:''},
+    {code:'5225',type:5,en:'Repairs & Maintenance - Office Equipment',th:'ค่าซ่อม - อุปกรณ์สำนักงาน',opening:0,note:''},
+    {code:'5240',type:5,en:'Supplies - General',th:'อุปกรณ์หรือของใช้ - ทั่วไป',opening:0,note:'RICD tools, wheelchair tools'},
+    {code:'5255',type:5,en:'Medical - Medicine',th:'ค่ารักษาพยาบาล - ยา',opening:0,note:''},
+    {code:'5275',type:5,en:'Food - General',th:'อาหาร - ทั่วไป',opening:0,note:'Food distribution, Laos trip'},
+    {code:'5285',type:5,en:'Rent - Ongoing Facilities',th:'ค่าเช่า - สิ่งของที่ยังเช่าอยู่',opening:0,note:'Office rental'},
+    {code:'5290',type:5,en:'Utilities - Internet / Software',th:'ค่าสาธารณูปโภค - อินเตอร์เน็ต/ซอฟต์แวร์',opening:0,note:'Adobe, Microsoft, AIS'},
+    {code:'5310',type:5,en:'Clothing',th:'เสื้อผ้า',opening:0,note:''},
+    {code:'5345',type:5,en:'Gifts & Contributions',th:'ของขวัญและเงินบริจาค',opening:0,note:'Dignity kit, family support'},
+    {code:'5365',type:5,en:'Financial Aid',th:'เงินช่วยเหลือ',opening:0,note:'Volunteer wages, donations'},
+    {code:'5415',type:5,en:'Fuel',th:'น้ำมัน',opening:0,note:'Gas for vehicles'},
+    {code:'5420',type:5,en:'Repairs & Maintenance - Vehicles',th:'ซ่อมและบำรุง - ยานพาหนะ',opening:0,note:'Car repair'},
+    {code:'5445',type:5,en:'Vehicles - Other',th:'ยานพาหนะ - อื่นๆ',opening:0,note:'Shipping, parking'},
+    {code:'5900',type:5,en:'Other Expenses',th:'ค่าใช้จ่ายอื่นๆ',opening:0,note:''},
+  ],
+  journals: [],
+  expenses: [],
+  advances: [],
+  projects: [
+    {id:'GENERAL',nameEn:'General Fund',nameTh:'กองทุนทั่วไป',budget:0,color:'var(--accent)'},
+    {id:'RICD',nameEn:'RICD Program',nameTh:'โครงการ RICD',budget:0,color:'var(--teal)'},
+    {id:'LAOS',nameEn:'Laos Mission Trip',nameTh:'ทริปลาว',budget:0,color:'var(--purple)'},
+    {id:'BYS',nameEn:'Beyond Suffering Training',nameTh:'อบรม BYS',budget:0,color:'var(--amber)'},
+    {id:'FOOD_DIST',nameEn:'Food Distribution',nameTh:'แจกอาหาร',budget:0,color:'var(--green)'},
+  ],
+  jeCounter: 1,
+};
+
+var TYPES = {1:'Asset',2:'Liability',3:'Fund',4:'Income',5:'Expense'};
+var TBADGE = {1:'b-asset',2:'b-liab',3:'b-fund',4:'b-inc',5:'b-exp'};
+var TCOLOR = {1:'var(--accent)',2:'var(--red)',3:'var(--purple)',4:'var(--green)',5:'var(--amber)'};
+
+// ═══ SEED DATA (Sep 2025 from CSV) ═══
+function seed() {
+  var expenses = [
+    // 1-Sep
+    {date:'2025-09-01',cat:'5445',desc:'Wheelchair shipping cost',amount:10934,details:'1 RICD',receipts:'1 RICD',proj:'RICD'},
+    {date:'2025-09-01',cat:'5240',desc:'RICD tools',amount:9742,details:'1 Lea',receipts:'1 Lea',proj:'RICD'},
+    {date:'2025-09-01',cat:'5240',desc:'Wheelchair tools',amount:200,details:'1 ออย',receipts:'1 ออย',proj:'RICD'},
+    {date:'2025-09-01',cat:'5415',desc:'Gas for the car',amount:1730,details:'1 แทน',receipts:'1 แทน',proj:'GENERAL'},
+    {date:'2025-09-01',cat:'5087',desc:'Team lunch',amount:3303,details:'5 แทน',receipts:'5 แทน',proj:'GENERAL'},
+    {date:'2025-09-01',cat:'5345',desc:'Supplies for family',amount:248,details:'1 แทน',receipts:'1 แทน',proj:'FOOD_DIST'},
+    // 2-Sep
+    {date:'2025-09-02',cat:'5290',desc:'Adobe monthly payment',amount:761.84,details:'1 adobe',receipts:'1 adobe',proj:'GENERAL'},
+    {date:'2025-09-02',cat:'5030',desc:'Hotel for staff',amount:3960,details:'1 สลิป',receipts:'1 สลิป',proj:'GENERAL'},
+    {date:'2025-09-02',cat:'5415',desc:'Gas for the car',amount:3850.10,details:'1 แทน 1 Joey',receipts:'1 แทน 1 Joey',proj:'GENERAL'},
+    {date:'2025-09-02',cat:'5087',desc:'Team lunch',amount:3724,details:'2 แทน 1 เบียร์',receipts:'2 แทน 1 เบียร์',proj:'GENERAL'},
+    // 3-Sep
+    {date:'2025-09-03',cat:'5155',desc:'A4 paper',amount:179.75,details:'1 บิล',receipts:'1 บิล',proj:'GENERAL'},
+    {date:'2025-09-03',cat:'5345',desc:'Dignity kit for families',amount:1439,details:'2 ริต้า',receipts:'2 ริต้า',proj:'FOOD_DIST'},
+    // 4-Sep
+    {date:'2025-09-04',cat:'5030',desc:'Hotel for staff',amount:800,details:'1 บิล',receipts:'1 บิล',proj:'GENERAL'},
+    {date:'2025-09-04',cat:'5345',desc:'Dignity kit for families',amount:606,details:'1 ริต้า',receipts:'1 ริต้า',proj:'FOOD_DIST'},
+    {date:'2025-09-04',cat:'5415',desc:'Gas for food distribution event',amount:1500,details:'1 ฟ้า',receipts:'1 ฟ้า',proj:'FOOD_DIST'},
+    // 5-Sep
+    {date:'2025-09-05',cat:'5345',desc:'Dignity kit for families',amount:100,details:'1 ริต้า',receipts:'1 ริต้า',proj:'FOOD_DIST'},
+    // 6-Sep
+    {date:'2025-09-06',cat:'5420',desc:'Car repairing',amount:17850,details:'1 บิล',receipts:'1 บิล',proj:'GENERAL'},
+    // 7-Sep
+    {date:'2025-09-07',cat:'5415',desc:'Gas for food distribution event',amount:1300,details:'1 ฟ้า',receipts:'1 ฟ้า',proj:'FOOD_DIST'},
+    // 8-Sep
+    {date:'2025-09-08',cat:'5290',desc:'Payment for RICD mobile phone monthly',amount:1280.79,details:'3 AIS',receipts:'3 AIS',proj:'RICD'},
+    {date:'2025-09-08',cat:'5290',desc:'Payment for Staff mobile phone monthly',amount:426.93,details:'1 โจเอล',receipts:'1 โจเอล',proj:'GENERAL'},
+    {date:'2025-09-08',cat:'5415',desc:'Gas for visiting family',amount:139,details:'1 ริต้า',receipts:'1 ริต้า',proj:'GENERAL'},
+    // 9-Sep
+    {date:'2025-09-09',cat:'5155',desc:'Rubber stamp',amount:380,details:'1 บิล',receipts:'1 บิล',proj:'GENERAL'},
+    // 10-Sep
+    {date:'2025-09-10',cat:'5285',desc:'Office rental',amount:8200,details:'1 สลิป',receipts:'1 สลิป',proj:'GENERAL'},
+    {date:'2025-09-10',cat:'5365',desc:'Volunteer wages (ออย, เบียร์, มีนา)',amount:15000,details:'3 สลิป',receipts:'3 สลิป',proj:'GENERAL'},
+    {date:'2025-09-10',cat:'5030',desc:'Hotel for staff in Laos',amount:9000,details:'1 บิล',receipts:'1 บิล',proj:'LAOS'},
+    {date:'2025-09-10',cat:'5275',desc:'Food for Laos trip',amount:721.24,details:'3 ลาว',receipts:'3 ลาว',proj:'LAOS'},
+    {date:'2025-09-10',cat:'5345',desc:'Dignity kit for families',amount:1162,details:'1 ริต้า',receipts:'1 ริต้า',proj:'FOOD_DIST'},
+    // 11-Sep
+    {date:'2025-09-11',cat:'5415',desc:'Gas for picking up family to church',amount:1000,details:'2 ณไชย',receipts:'2 ณไชย',proj:'GENERAL'},
+    {date:'2025-09-11',cat:'5240',desc:'RICD tools',amount:3921,details:'2 Moritz',receipts:'2 Moritz',proj:'RICD'},
+    {date:'2025-09-11',cat:'5275',desc:'Food for Laos trip',amount:1069.32,details:'3 ลาว',receipts:'3 ลาว',proj:'LAOS'},
+    {date:'2025-09-11',cat:'5365',desc:'Donation for local church',amount:442.48,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    {date:'2025-09-11',cat:'5345',desc:'Dignity kit for families',amount:455,details:'1 ริต้า',receipts:'1 ริต้า',proj:'FOOD_DIST'},
+    // 12-Sep
+    {date:'2025-09-12',cat:'5365',desc:'Donation for host',amount:3426.25,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    {date:'2025-09-12',cat:'5240',desc:'Equipment for disability simulator (BYS Training)',amount:1002.95,details:'1 ลาว BYS',receipts:'1 ลาว',proj:'BYS'},
+    {date:'2025-09-12',cat:'5275',desc:'Food for Laos trip',amount:7370.21,details:'1 ลาว BYS',receipts:'1 ลาว',proj:'LAOS'},
+    {date:'2025-09-12',cat:'5415',desc:'Gas for Laos trip',amount:2212.39,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    {date:'2025-09-12',cat:'5275',desc:'Food for Laos trip (team)',amount:1205.01,details:'5 ลาว',receipts:'5 ลาว',proj:'LAOS'},
+    // 13-Sep
+    {date:'2025-09-13',cat:'5275',desc:'Food for Laos trip',amount:902.65,details:'2 ลาว',receipts:'2 ลาว',proj:'LAOS'},
+    {date:'2025-09-13',cat:'5365',desc:'Support Park entrance fee',amount:206.49,details:'2 ลาว',receipts:'2 ลาว',proj:'LAOS'},
+    // 14-Sep
+    {date:'2025-09-14',cat:'5275',desc:'Food for Laos trip',amount:859.89,details:'3 ลาว',receipts:'3 ลาว',proj:'LAOS'},
+    {date:'2025-09-14',cat:'5365',desc:'Support Park entrance fee',amount:88.50,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    // 15-Sep
+    {date:'2025-09-15',cat:'5345',desc:'Dignity kit for families',amount:2165,details:'3 ริต้า',receipts:'3 ริต้า',proj:'FOOD_DIST'},
+    {date:'2025-09-15',cat:'5365',desc:'Donation for host',amount:2000,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    {date:'2025-09-15',cat:'5415',desc:'Gas for Laos trip',amount:2212.39,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    {date:'2025-09-15',cat:'5275',desc:'Food for Laos trip',amount:347.05,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    // 16-Sep
+    {date:'2025-09-16',cat:'5240',desc:'Stationery',amount:1055,details:'1 ลาว',receipts:'1 ลาว',proj:'LAOS'},
+    // 17-Sep
+    {date:'2025-09-17',cat:'5415',desc:'Gas for picking up family to church',amount:500,details:'1 ณไชย',receipts:'1 ณไชย',proj:'GENERAL'},
+    // 18-Sep
+    {date:'2025-09-18',cat:'5240',desc:'Wheelchair tools',amount:925,details:'2 ออย',receipts:'2 ออย',proj:'RICD'},
+    // 19-Sep
+    {date:'2025-09-19',cat:'5240',desc:'Wheelchair tools',amount:15867,details:'11 P Puk',receipts:'11 P Puk',proj:'RICD'},
+    {date:'2025-09-19',cat:'5445',desc:'Car park fee',amount:90,details:'1 P Puk',receipts:'1 P Puk',proj:'RICD'},
+    // 20-Sep
+    {date:'2025-09-20',cat:'5240',desc:'Wheelchair tools',amount:48,details:'1 P Puk',receipts:'1 P Puk',proj:'RICD'},
+    // 22-Sep
+    {date:'2025-09-22',cat:'5345',desc:'Dignity kit for families',amount:1346,details:'4 พะเยา',receipts:'4 พะเยา',proj:'FOOD_DIST'},
+    {date:'2025-09-22',cat:'5240',desc:'Wheelchair tools',amount:2122,details:'2 P Puk',receipts:'2 P Puk',proj:'RICD'},
+    // 23-Sep
+    {date:'2025-09-23',cat:'5160',desc:'Postage delivery fee',amount:630,details:'1 แทน',receipts:'1 แทน',proj:'GENERAL'},
+    {date:'2025-09-23',cat:'5155',desc:'Mouse pad',amount:165,details:'1 แทน',receipts:'1 แทน',proj:'GENERAL'},
+    {date:'2025-09-23',cat:'5100',desc:'Coffee for staff',amount:334,details:'1 แทน',receipts:'1 แทน',proj:'GENERAL'},
+    {date:'2025-09-23',cat:'5415',desc:'Gas for the car',amount:2370,details:'1 แทน',receipts:'1 แทน',proj:'GENERAL'},
+    {date:'2025-09-23',cat:'5100',desc:'Team lunch',amount:437,details:'2 แทน',receipts:'2 แทน',proj:'GENERAL'},
+    {date:'2025-09-23',cat:'5345',desc:'Dignity kit for families',amount:1236.99,details:'1 ฟ้า',receipts:'1 ฟ้า',proj:'FOOD_DIST'},
+    // 24-Sep
+    {date:'2025-09-24',cat:'5345',desc:'Dignity kit for families',amount:340,details:'1 พะเยา',receipts:'1 พะเยา',proj:'FOOD_DIST'},
+    {date:'2025-09-24',cat:'5290',desc:'Microsoft monthly payment',amount:880.35,details:'2 MS',receipts:'2 MS',proj:'GENERAL'},
+    {date:'2025-09-24',cat:'5310',desc:'Deposit for clothes',amount:1000,details:'1 แทน',receipts:'1 แทน',proj:'GENERAL'},
+    {date:'2025-09-24',cat:'5100',desc:'Team lunch',amount:454,details:'2 แทน',receipts:'2 แทน',proj:'GENERAL'},
+    // 25-Sep
+    {date:'2025-09-25',cat:'5415',desc:'Gas for picking up family to church',amount:500,details:'1 ณไชย',receipts:'1 ณไชย',proj:'GENERAL'},
+  ];
+
+  var jeRef = 1;
+
+  // JE-001: Opening cash balance (ยอดยกมา ฿50,000 อยู่ในมือก่อนรับจาก FCF)
+  // Dr. 1100 Cash / Cr. 3100 Unrestricted Fund
+  addJE0({date:'2025-09-01',ref:jref(jeRef++),type:'general',proj:'GENERAL',
+    desc:'Opening balance — cash on hand brought forward',
+    lines:[{code:'1100',dr:50000,cr:0},{code:'3100',dr:0,cr:50000}]});
+
+  // JE-002: FCF Grant Received → เงินสดเข้า / รายรับ FCF
+  // Dr. 1100 Cash / Cr. 4100 FCF Grant Income
+  addJE0({date:'2025-09-01',ref:jref(jeRef++),type:'income',proj:'GENERAL',
+    desc:'FCF Grant Received — Stronger Together General Fund Sep 2025',
+    lines:[{code:'1100',dr:350000,cr:0},{code:'4100',dr:0,cr:350000}]});
+
+  // Create one JE per expense (Cr 1100 Cash for each)
+  expenses.forEach(function(e){
+    var r = jref(jeRef++);
+    addJE0({date:e.date,ref:r,type:'expense',proj:e.proj,
+      desc:e.desc+(e.details?' ('+e.details+')':''),
+      lines:[{code:e.cat,dr:e.amount,cr:0},{code:'1100',dr:0,cr:e.amount}]});
+    DB.expenses.push({date:e.date,cat:e.cat,desc:e.desc,amount:e.amount,
+      details:e.details,receipts:e.receipts,proj:e.proj,jeRef:r});
+  });
+
+  // JE for FCF return: โอนเงินคืน FCF
+  // Dr. 3100 Unrestricted Fund (ลดกองทุน) / Cr. 1100 Cash (เงินออก)
+  addJE0({date:'2025-09-30',ref:jref(jeRef++),type:'return',proj:'GENERAL',
+    desc:'Transfer back to FCF — unused funds Sep 2025 (฿190,275.43)',
+    lines:[{code:'3100',dr:190275.43,cr:0},{code:'1100',dr:0,cr:190275.43}]});
+
+  // Seed advances (from CSV)
+  DB.advances = [
+    {person:'พี่ปุ๊ก (มาริสา)',purpose:'สำรองจ่าย RICD Tools',advanced:20000,spent:18127,returned:1873,dateAdv:'2025-09-08',dateRet:'2025-09-23'},
+    {person:'อ.แทน (สันติภาพ)',purpose:'สำรองจ่าย Microsoft',advanced:1500,spent:880.35,returned:619.65,dateAdv:'2025-09-18',dateRet:''},
+    {person:'อ.แทน (สันติภาพ)',purpose:'สำรองจ่าย Laos Trip',advanced:25121.82,spent:25121.82,returned:0,dateAdv:'2025-09-09',dateRet:''},
+    {person:'พะเยา',purpose:'สำรองจ่ายพะเยา',advanced:10000,spent:8510,returned:1490,dateAdv:'2025-09-01',dateRet:'2025-09-03'},
+  ];
+}
+
+function jref(n){ return 'JE-'+String(n).padStart(3,'0'); }
+function addJE0(je){ DB.journals.push(je); DB.jeCounter = DB.journals.length+1; }
+function getAcc(code){ return DB.accounts.find(function(a){return a.code===code}); }
+function getProjName(id){
+  var p=DB.projects.find(function(x){return x.id===id});
+  return p?(p.nameEn):(id||'General');
+}
+function getAccBal(code){
+  var acc=getAcc(code); if(!acc) return 0;
+  var b=acc.opening||0;
+  DB.journals.forEach(function(je){
+    je.lines.forEach(function(l){if(l.code===code) b+=(l.dr||0)-(l.cr||0);});
+  });
+  return b;
+}
+function getAccNormal(code){
+  var acc=getAcc(code); if(!acc) return 0;
+  var raw=getAccBal(code);
+  return (acc.type===2||acc.type===3||acc.type===4)?-raw:raw;
+}
+function fmt(n){ return '฿'+(Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtD(d){
+  if(!d) return '';
+  var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var p=d.split('-'); return parseInt(p[2])+'-'+mo[parseInt(p[1])-1]+'-'+p[0].slice(2);
+}
+
+// ═══ NAV ═══
+function nav(id,el){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('on')});
+  document.getElementById('page-'+id).classList.add('on');
+  el.classList.add('on');
+  var tt={dashboard:'แดชบอร์ด',coa:'ผังบัญชี (Chart of Accounts)',journal:'Journal Entries',ledger:'บัญชีแยกประเภท',trialbal:'งบทดลอง (Trial Balance)',income:'งบรายรับ-รายจ่าย',balance:'งบดุล',cashflow:'งบกระแสเงินสด',expenses:'ใบรายงานค่าใช้จ่าย',pettycash:'เงินสำรองจ่าย',projects:'โครงการ'};
+  document.getElementById('ptitle').textContent = tt[id]||id;
+  var acts={dashboard:'+ บันทึกรายการ',journal:'+ Journal Entry',expenses:'+ ค่าใช้จ่าย',pettycash:'+ สำรองจ่าย',projects:'+ โครงการ'};
+  var actFns={dashboard:"openJEModal()",journal:"openJEModal()",expenses:"openExpenseModal()",pettycash:"openPCModal()",projects:"openProjModal()"};
+  var ma=document.getElementById('main-action');
+  if(acts[id]){ma.textContent=acts[id];ma.setAttribute('onclick',actFns[id]);ma.style.display=''}
+  else ma.style.display='none';
+  if(id==='dashboard') renderDash();
+  if(id==='coa') renderCoA();
+  if(id==='journal'){buildJEProjFilter();renderJEList();}
+  if(id==='ledger'){buildLdgSel();renderLedger();}
+  if(id==='trialbal') renderTrialBal();
+  if(id==='income') renderIncome();
+  if(id==='balance') renderBalance();
+  if(id==='cashflow') renderCashFlow();
+  if(id==='expenses'){buildExpFilters();renderExpenseReport();}
+  if(id==='pettycash') renderPC();
+  if(id==='projects') renderProjects();
+}
+
+// ═══ DASHBOARD ═══
+function renderDash(){
+  var totalExp=0;
+  DB.expenses.forEach(function(e){totalExp+=e.amount;});
+  var cashBal = getAccNormal('1100')+getAccNormal('1102');
+  var outstanding=0; DB.advances.forEach(function(a){outstanding+=(a.advanced-(a.spent||0)-(a.returned||0));});
+  document.getElementById('d-received').textContent='฿350,000';
+  document.getElementById('d-expense').textContent=fmt(totalExp);
+  document.getElementById('d-return').textContent=fmt(190275.43);
+  document.getElementById('d-advance').textContent=fmt(Math.max(0,outstanding));
+  document.getElementById('d-cash').textContent=fmt(Math.max(0,350000-totalExp-190275.43));
+
+  // Category bars
+  var catTotals={};
+  DB.expenses.forEach(function(e){catTotals[e.cat]=(catTotals[e.cat]||0)+e.amount;});
+  var sorted=Object.entries(catTotals).sort(function(a,b){return b[1]-a[1]}).slice(0,8);
+  var maxVal=sorted[0]?sorted[0][1]:1;
+  var bh='';
+  sorted.forEach(function(entry){
+    var acc=getAcc(entry[0]);
+    var pct=Math.round((entry[1]/maxVal)*100);
+    var name=acc?(acc.en.split(' - ')[0]):(entry[0]);
+    bh+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">';
+    bh+='<div style="font-size:10px;font-family:var(--mono);color:var(--text3);width:36px;flex-shrink:0">'+entry[0]+'</div>';
+    bh+='<div style="font-size:10px;color:var(--text2);width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0">'+name+'</div>';
+    bh+='<div style="flex:1;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--accent);border-radius:4px"></div></div>';
+    bh+='<div style="font-size:10px;font-family:var(--mono);color:var(--text2);width:80px;text-align:right;flex-shrink:0">'+fmt(entry[1])+'</div></div>';
+  });
+  document.getElementById('cat-bars').innerHTML=bh;
+  document.getElementById('exp-cat-total').textContent=sorted.length+' หมวด';
+
+  // Recent JEs
+  var recent=DB.journals.slice(-6).reverse();
+  document.getElementById('je-total-count').textContent=DB.journals.length+' รายการ';
+  var rh='';
+  recent.forEach(function(je){
+    var totDr=0; je.lines.forEach(function(l){totDr+=(l.dr||0);});
+    rh+='<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)">';
+    rh+='<div style="font-size:9px;font-family:var(--mono);color:var(--text3);width:52px;flex-shrink:0">'+je.ref+'</div>';
+    rh+='<div style="flex:1"><div style="font-size:11px;font-weight:500">'+je.desc.substring(0,45)+(je.desc.length>45?'…':'')+'</div>';
+    rh+='<div style="font-size:9px;color:var(--text3)">'+fmtD(je.date)+' · '+(je.proj||'General')+'</div></div>';
+    rh+='<div style="font-family:var(--mono);font-size:11px;color:var(--accent);flex-shrink:0">'+fmt(totDr)+'</div></div>';
+  });
+  document.getElementById('recent-je').innerHTML=rh||'<div style="color:var(--text3);padding:12px 0">ยังไม่มีรายการ</div>';
+
+  // Project summary
+  var projTotals={};
+  DB.expenses.forEach(function(e){projTotals[e.proj]=(projTotals[e.proj]||0)+e.amount;});
+  var ph='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">';
+  DB.projects.forEach(function(p){
+    var spent=projTotals[p.id]||0;
+    ph+='<div style="background:var(--bg3);border-radius:9px;padding:12px;border:1px solid var(--border)">';
+    ph+='<div style="font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">'+p.id+'</div>';
+    ph+='<div style="font-size:11px;font-weight:600;margin-bottom:6px;color:'+p.color+'">'+p.nameEn+'</div>';
+    ph+='<div style="font-size:14px;font-weight:700;font-family:var(--mono);color:'+p.color+'">'+fmt(spent)+'</div>';
+    ph+='</div>';
+  });
+  ph+='</div>';
+  document.getElementById('proj-summary').innerHTML=ph;
+}
+
+// ═══ CoA ═══
+function renderCoA(){
+  var groups={1:[],2:[],3:[],4:[],5:[]};
+  DB.accounts.forEach(function(a){groups[a.type].push(a);});
+  var h='';
+  [1,2,3,4,5].forEach(function(t){
+    if(!groups[t].length) return;
+    h+='<div style="margin-bottom:8px">';
+    h+='<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg3);border-radius:8px;margin-bottom:4px">';
+    h+='<span class="badge '+TBADGE[t]+'">'+t+'xxx</span>';
+    h+='<span style="font-weight:700;font-size:12px;color:'+TCOLOR[t]+'">'+TYPES[t]+'</span>';
+    h+='<span style="color:var(--text3);font-size:10px;margin-left:auto">'+groups[t].length+' accounts</span></div>';
+    groups[t].forEach(function(a){
+      var bal=getAccNormal(a.code);
+      h+='<div style="display:grid;grid-template-columns:80px 1fr 80px auto auto auto;align-items:center;gap:10px;padding:7px 10px 7px 28px;border-bottom:1px solid var(--border)">';
+      h+='<span class="td-code">'+a.code+'</span>';
+      h+='<span style="font-size:12px;font-weight:500">'+a.en+'<span style="color:var(--text3);font-size:10px;margin-left:6px">'+a.th+'</span></span>';
+      h+='<span class="badge '+TBADGE[t]+'">'+TYPES[t]+'</span>';
+      h+='<span style="font-family:var(--mono);font-size:11px;min-width:110px;text-align:right;color:'+(bal<0?'var(--red)':'var(--text)')+'">'+fmt(bal)+'</span>';
+      h+='<span style="font-size:9px;color:var(--text3);font-style:italic;min-width:100px">'+a.note+'</span>';
+      h+='<button class="btn btn-g btn-sm" onclick="editCoA(\''+a.code+'\')">แก้ไข</button>';
+      h+='</div>';
+    });
+    h+='</div>';
+  });
+  document.getElementById('coa-tree').innerHTML=h;
+}
+
+// ═══ JE LIST ═══
+function buildJEProjFilter(){
+  var sel=document.getElementById('je-filter-proj');
+  sel.innerHTML='<option value="">ทุกโครงการ</option>';
+  DB.projects.forEach(function(p){
+    sel.innerHTML+='<option value="'+p.id+'">'+p.nameEn+'</option>';
+  });
+}
+function renderJEList(){
+  var fp=document.getElementById('je-filter-proj').value;
+  var list=DB.journals.filter(function(je){return !fp||je.proj===fp}).slice().reverse();
+  var h='';
+  list.forEach(function(je){
+    var tDr=0,tCr=0; je.lines.forEach(function(l){tDr+=(l.dr||0);tCr+=(l.cr||0);});
+    h+='<tr><td>'+fmtD(je.date)+'</td><td class="td-code">'+je.ref+'</td>';
+    h+='<td><span class="badge b-proj">'+getProjName(je.proj)+'</span></td>';
+    h+='<td style="font-size:11px">'+je.desc.substring(0,55)+(je.desc.length>55?'…':'')+'</td>';
+    h+='<td class="td-c">'+je.lines.length+'</td>';
+    h+='<td class="td-r td-mono" style="color:var(--accent)">'+fmt(tDr)+'</td>';
+    h+='<td class="td-r td-mono" style="color:var(--red)">'+fmt(tCr)+'</td>';
+    h+='<td><button class="btn btn-g btn-sm" onclick="viewJE(\''+je.ref+'\')">ดู</button></td></tr>';
+  });
+  document.getElementById('je-tbody').innerHTML=h||'<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:20px">ไม่มีรายการ</td></tr>';
+}
+
+function viewJE(ref){
+  var je=DB.journals.find(function(j){return j.ref===ref}); if(!je) return;
+  document.getElementById('je-view-title').textContent=je.ref+' — '+je.desc;
+  var h='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;font-size:11px">';
+  h+='<div><span style="color:var(--text3)">วันที่ </span>'+fmtD(je.date)+'</div>';
+  h+='<div><span style="color:var(--text3)">ประเภท </span>'+je.type+'</div>';
+  h+='<div><span style="color:var(--text3)">โครงการ </span>'+getProjName(je.proj)+'</div></div>';
+  h+='<div style="background:var(--bg3);border-radius:9px;overflow:hidden">';
+  h+='<div style="display:grid;grid-template-columns:90px 1fr 120px 120px;padding:7px 10px;background:var(--bg4);font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase">';
+  h+='<span>รหัส</span><span>บัญชี</span><span style="text-align:right">Debit</span><span style="text-align:right">Credit</span></div>';
+  var tDr=0,tCr=0;
+  je.lines.forEach(function(l){
+    var acc=getAcc(l.code); tDr+=(l.dr||0); tCr+=(l.cr||0);
+    h+='<div style="display:grid;grid-template-columns:90px 1fr 120px 120px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:11px">';
+    h+='<span class="td-code">'+l.code+'</span>';
+    h+='<span style="'+(l.cr>0?'padding-left:16px':'')+'">'+(acc?(acc.en+' <span style="color:var(--text3)">'+acc.th+'</span>'):l.code)+'</span>';
+    h+='<span style="text-align:right;font-family:var(--mono);color:var(--accent)">'+(l.dr?fmt(l.dr):'')+'</span>';
+    h+='<span style="text-align:right;font-family:var(--mono);color:var(--red)">'+(l.cr?fmt(l.cr):'')+'</span></div>';
+  });
+  h+='<div style="display:grid;grid-template-columns:90px 1fr 120px 120px;padding:7px 10px;background:var(--bg4);font-size:11px;font-weight:700">';
+  h+='<span></span><span>รวม</span><span style="text-align:right;font-family:var(--mono);color:var(--accent)">'+fmt(tDr)+'</span>';
+  h+='<span style="text-align:right;font-family:var(--mono);color:var(--red)">'+fmt(tCr)+'</span></div></div>';
+  document.getElementById('je-view-body').innerHTML=h;
+  openOv('ov-je-view');
+}
+
+// ═══ LEDGER ═══
+function buildLdgSel(){
+  var sel=document.getElementById('ldg-sel'); var cur=sel.value;
+  sel.innerHTML='<option value="">— เลือกบัญชี —</option>';
+  var groups={1:[],2:[],3:[],4:[],5:[]};
+  DB.accounts.forEach(function(a){groups[a.type].push(a);});
+  [1,2,3,4,5].forEach(function(t){
+    var og=document.createElement('optgroup'); og.label=t+' — '+TYPES[t];
+    groups[t].forEach(function(a){
+      var op=document.createElement('option'); op.value=a.code;
+      op.textContent=a.code+' '+a.en; og.appendChild(op);
+    });
+    sel.appendChild(og);
+  });
+  if(cur) sel.value=cur;
+}
+function renderLedger(){
+  var code=document.getElementById('ldg-sel').value;
+  if(!code){document.getElementById('ldg-content').innerHTML='<div style="color:var(--text3);text-align:center;padding:20px">เลือกบัญชีที่ต้องการดู</div>';document.getElementById('ldg-type-badge').innerHTML='';return;}
+  var acc=getAcc(code);
+  document.getElementById('ldg-title').textContent='บัญชีแยกประเภท — '+code+' '+acc.en+' ('+acc.th+')';
+  document.getElementById('ldg-type-badge').innerHTML='<span class="badge '+TBADGE[acc.type]+'">'+TYPES[acc.type]+'</span>';
+  var entries=[];
+  if(acc.opening) entries.push({date:'2025-09-01',ref:'B/F',desc:'ยอดยกมาต้นงวด',dr:acc.opening>0?acc.opening:0,cr:acc.opening<0?-acc.opening:0});
+  DB.journals.forEach(function(je){
+    je.lines.forEach(function(l){
+      if(l.code===code&&(l.dr||l.cr)) entries.push({date:je.date,ref:je.ref,desc:je.desc,proj:je.proj,dr:l.dr||0,cr:l.cr||0});
+    });
+  });
+  var isDebitNorm=(acc.type===1||acc.type===5);
+  var runBal=0,tDr=0,tCr=0;
+  var h='<div style="background:var(--bg3);border-radius:9px;overflow:hidden">';
+  h+='<div class="ldg-row ldg-head"><span>วันที่</span><span>รายละเอียด / โครงการ</span><span style="text-align:right">Debit</span><span style="text-align:right">Credit</span><span style="text-align:right">Balance</span></div>';
+  entries.forEach(function(e){
+    runBal+=e.dr-e.cr; tDr+=e.dr; tCr+=e.cr;
+    var nb=isDebitNorm?runBal:-runBal;
+    var bc=nb>=0?'var(--green)':'var(--red)';
+    h+='<div class="ldg-row">';
+    h+='<span style="color:var(--text3);font-size:10px">'+fmtD(e.date)+'</span>';
+    h+='<span><span style="font-family:var(--mono);font-size:9px;color:var(--text3)">'+e.ref+'</span> <span style="font-size:11px">'+e.desc.substring(0,50)+'</span>'+(e.proj?'<span class="badge b-proj" style="margin-left:4px;font-size:9px">'+getProjName(e.proj)+'</span>':'')+'</span>';
+    h+='<span style="text-align:right;font-family:var(--mono);font-size:10px;color:var(--accent)">'+(e.dr?fmt(e.dr):'')+'</span>';
+    h+='<span style="text-align:right;font-family:var(--mono);font-size:10px;color:var(--red)">'+(e.cr?fmt(e.cr):'')+'</span>';
+    h+='<span style="text-align:right;font-family:var(--mono);font-size:10px;color:'+bc+'">'+fmt(Math.abs(nb))+(nb<0?' Cr':' Dr')+'</span></div>';
+  });
+  var fb=isDebitNorm?runBal:-runBal;
+  h+='<div class="ldg-row ldg-total">';
+  h+='<span></span><span style="font-size:11px">รวม / ยอดคงเหลือ</span>';
+  h+='<span style="text-align:right;font-family:var(--mono);font-size:11px;color:var(--accent)">'+fmt(tDr)+'</span>';
+  h+='<span style="text-align:right;font-family:var(--mono);font-size:11px;color:var(--red)">'+fmt(tCr)+'</span>';
+  h+='<span style="text-align:right;font-family:var(--mono);font-size:12px;font-weight:700;color:'+(fb>=0?'var(--green)':'var(--red)')+'">'+fmt(Math.abs(fb))+(fb<0?' Cr':' Dr')+'</span></div></div>';
+  document.getElementById('ldg-content').innerHTML=h;
+}
+
+// ═══ TRIAL BALANCE ═══
+function renderTrialBal(){
+  var h=''; var tDr=0,tCr=0;
+  DB.accounts.forEach(function(a){
+    var raw=getAccBal(a.code);
+    if(raw===0) return;
+    var dr=raw>0?raw:0, cr=raw<0?-raw:0;
+    tDr+=dr; tCr+=cr;
+    h+='<tr><td class="td-code">'+a.code+'</td>';
+    h+='<td style="font-size:11px;font-weight:500">'+a.en+'<span style="color:var(--text3);margin-left:5px">'+a.th+'</span></td>';
+    h+='<td><span class="badge '+TBADGE[a.type]+'">'+TYPES[a.type]+'</span></td>';
+    h+='<td class="td-r td-mono" style="color:var(--accent)">'+(dr?fmt(dr):'—')+'</td>';
+    h+='<td class="td-r td-mono" style="color:var(--red)">'+(cr?fmt(cr):'—')+'</td></tr>';
+  });
+  document.getElementById('tb-body').innerHTML=h;
+  var bal=Math.abs(tDr-tCr)<0.01;
+  document.getElementById('tb-foot').innerHTML='<tr><td></td><td class="td-bold">รวม</td><td><span class="badge '+(bal?'b-inc':'b-liab')+'">'+(bal?'✓ สมดุล':'✗ ไม่สมดุล')+'</span></td><td class="td-r td-mono td-bold" style="color:var(--accent)">'+fmt(tDr)+'</td><td class="td-r td-mono td-bold" style="color:var(--red)">'+fmt(tCr)+'</td></tr>';
+}
+
+// ═══ INCOME STATEMENT ═══
+function renderIncome(){
+  var incAccs=DB.accounts.filter(function(a){return a.type===4;});
+  var expAccs=DB.accounts.filter(function(a){return a.type===5;});
+  var tInc=0, tExp=0;
+  var ih='', eh='';
+  incAccs.forEach(function(a){
+    var b=getAccNormal(a.code); if(!b) return;
+    tInc+=b;
+    ih+='<div class="fs-row ind"><span>'+a.en+' <span style="color:var(--text3);font-size:10px">'+a.th+'</span></span><span class="fs-num" style="color:var(--green)">'+fmt(b)+'</span></div>';
+  });
+  expAccs.forEach(function(a){
+    var b=getAccNormal(a.code); if(!b) return;
+    tExp+=b;
+    eh+='<div class="fs-row ind"><span><span class="td-code" style="margin-right:6px">'+a.code+'</span>'+a.en+'</span><span class="fs-num">'+fmt(b)+'</span></div>';
+  });
+  var surplus=tInc-tExp;
+  var h='<div class="fs-sec"><div class="fs-title">รายรับ (Revenues / Grants)</div>'+ih;
+  h+='<div class="fs-row sub"><span>รวมรายรับ</span><span class="fs-num" style="color:var(--green)">'+fmt(tInc)+'</span></div></div>';
+  h+='<div class="fs-sec"><div class="fs-title">รายจ่าย (Expenditures)</div>'+eh;
+  h+='<div class="fs-row sub"><span>รวมรายจ่าย</span><span class="fs-num" style="color:var(--amber)">'+fmt(tExp)+'</span></div></div>';
+  h+='<div class="fs-row tot '+(surplus>=0?'ok':'dn')+'"><span>ส่วนเกิน (Surplus) / ขาดทุน</span><span class="fs-num">'+fmt(surplus)+'</span></div>';
+  document.getElementById('income-stmt').innerHTML=h;
+}
+
+// ═══ BALANCE SHEET ═══
+// หลักการ: งบดุลใช้ยอดคงเหลือจาก T-Account โดยตรง (getAccNormal)
+// ซึ่งรวม opening + JE ทั้งหมดไว้แล้ว ไม่ต้องนำ Surplus มาบวกอีก
+// เพราะ Surplus ถูกสะท้อนผ่าน JE แล้ว (Dr.Expense / Cr.Income → ผ่าน Cash)
+// งบดุลจะสมดุล ก็ต่อเมื่อ JE ทุกรายการ Dr = Cr (บัญชีคู่สมบูรณ์)
+function renderBalance(){
+  var assetAccs=DB.accounts.filter(function(a){return a.type===1;});
+  var liabAccs =DB.accounts.filter(function(a){return a.type===2;});
+  var fundAccs =DB.accounts.filter(function(a){return a.type===3;});
+  var incAccs  =DB.accounts.filter(function(a){return a.type===4;});
+  var expAccs  =DB.accounts.filter(function(a){return a.type===5;});
+
+  var tA=0, tL=0, tF=0, tInc=0, tExp=0;
+  var ah='', lh='', fh='';
+
+  // สินทรัพย์ — debit normal (ยอดบวก = Dr balance)
+  assetAccs.forEach(function(a){
+    var b=getAccNormal(a.code);
+    tA+=b;
+    if(Math.abs(b)<0.01) return;
+    ah+='<div class="fs-row ind"><span><span class="td-code" style="margin-right:5px">'+a.code+'</span>'+a.en+'</span>'
+       +'<span class="fs-num" style="color:'+(b<0?'var(--red)':'')+'">'+fmt(b)+'</span></div>';
+  });
+
+  // หนี้สิน — credit normal
+  liabAccs.forEach(function(a){
+    var b=getAccNormal(a.code);
+    tL+=b;
+    if(Math.abs(b)<0.01) return;
+    lh+='<div class="fs-row ind"><span><span class="td-code" style="margin-right:5px">'+a.code+'</span>'+a.en+'</span>'
+       +'<span class="fs-num">'+fmt(b)+'</span></div>';
+  });
+
+  // กองทุน — credit normal (ยอดคงเหลือจาก JE โดยตรง)
+  fundAccs.forEach(function(a){
+    var b=getAccNormal(a.code);
+    tF+=b;
+    if(Math.abs(b)<0.01) return;
+    fh+='<div class="fs-row ind"><span><span class="td-code" style="margin-right:5px">'+a.code+'</span>'+a.en+'</span>'
+       +'<span class="fs-num">'+fmt(b)+'</span></div>';
+  });
+
+  // คำนวณ Surplus จาก Income/Expense accounts แล้วแสดงใน Fund section
+  // (Income/Expense ยังไม่ได้ถูก close เข้า Fund → แสดง Retained Surplus แยก)
+  incAccs.forEach(function(a){tInc+=getAccNormal(a.code);});
+  expAccs.forEach(function(a){tExp+=getAccNormal(a.code);});
+  var surplus=tInc-tExp;
+
+  // บวก Surplus เข้า tF เพื่อแสดงในงบดุล (เหมือนการ close บัญชี)
+  tF+=surplus;
+  fh+='<div class="fs-row ind" style="border-top:1px dashed var(--border2);margin-top:4px;padding-top:6px">'
+     +'<span style="color:var(--text3)">Surplus / (Deficit) ประจำงวด</span>'
+     +'<span class="fs-num" style="color:'+(surplus>=0?'var(--green)':'var(--red)')+'">'+fmt(surplus)+'</span></div>';
+
+  var totalRL=tL+tF;
+  var diff=Math.abs(tA-totalRL);
+  var isBalanced=diff<1;
+
+  var leftH='<div>'
+    +'<div class="fs-sec"><div class="fs-title" style="color:var(--accent)">สินทรัพย์ (Assets)</div>'
+    +ah
+    +'<div class="fs-row sub"><span>รวมสินทรัพย์</span><span class="fs-num">'+fmt(tA)+'</span></div></div>'
+    +(isBalanced?'':'<div style="background:var(--red-bg);border:1px solid rgba(248,113,113,.3);border-radius:8px;padding:10px;margin-top:8px;font-size:11px">'
+      +'<div style="color:var(--red);font-weight:700;margin-bottom:4px">⚠ งบดุลยังไม่สมดุล</div>'
+      +'<div style="color:var(--text2)">ผลต่าง: '+fmt(diff)+'</div>'
+      +'<div style="color:var(--text3);margin-top:3px">ตรวจสอบงบทดลอง — Dr ต้องเท่ากับ Cr</div>'
+      +'</div>')
+    +'</div>';
+
+  var rightH='<div>'
+    +'<div class="fs-sec"><div class="fs-title" style="color:var(--red)">หนี้สิน (Liabilities)</div>'
+    +(lh||'<div class="fs-row ind" style="color:var(--text3)">ไม่มีหนี้สิน</div>')
+    +'<div class="fs-row sub"><span>รวมหนี้สิน</span><span class="fs-num">'+fmt(tL)+'</span></div></div>'
+    +'<div class="fs-sec"><div class="fs-title" style="color:var(--purple)">กองทุน (Net Assets / Fund)</div>'
+    +fh
+    +'<div class="fs-row sub"><span>รวมกองทุน</span><span class="fs-num">'+fmt(tF)+'</span></div></div>'
+    +'<div class="fs-row tot '+(isBalanced?'ok':'dn')+'">'
+    +'<span>'+(isBalanced?'✓ งบดุลสมดุล — ':'✗ ')+'รวมหนี้สิน + กองทุน</span>'
+    +'<span class="fs-num">'+fmt(totalRL)+'</span></div>'
+    +'</div>';
+
+  document.getElementById('bs-content').innerHTML=leftH+rightH;
+}
+
+// ═══ CASH FLOW ═══
+function renderCashFlow(){
+  // คำนวณจากการเคลื่อนไหวของบัญชีเงินสด (1100) โดยตรง
+  var cashIn=0, cashOut=0, fcfReturn=0;
+  DB.journals.forEach(function(je){
+    je.lines.forEach(function(l){
+      var a=getAcc(l.code); if(!a) return;
+      if(a.type===4) cashIn+=(l.cr||0);   // Cr รายรับ = เงินสดเข้า
+      if(a.type===5) cashOut+=(l.dr||0);  // Dr รายจ่าย = เงินสดออก
+      if(je.type==='return' && l.code==='1100') fcfReturn+=(l.cr||0); // โอนคืน FCF
+    });
+  });
+  var netOps=cashIn-cashOut-fcfReturn;
+  // เงินสดต้นงวด = opening ของ 1100 (ถูกตั้งผ่าน JE opening balance แล้ว)
+  var cashEnd=getAccNormal('1100')+getAccNormal('1101');
+  // หาเงินสดต้นงวดจาก JE opening balance
+  var cashBeg=0;
+  DB.journals.forEach(function(je){
+    if(je.type==='general' && je.desc.indexOf('Opening balance')>=0){
+      je.lines.forEach(function(l){if(l.code==='1100') cashBeg+=(l.dr||0);});
+    }
+  });
+
+  var h='<div class="fs-sec"><div class="fs-title">กิจกรรมดำเนินงาน (Operating Activities)</div>';
+  h+='<div class="fs-row ind"><span>รายรับจาก FCF และเงินบริจาค</span><span class="fs-num" style="color:var(--green)">'+fmt(cashIn)+'</span></div>';
+  h+='<div class="fs-row ind"><span>รายจ่ายดำเนินโครงการ</span><span class="fs-num" style="color:var(--red)">('+fmt(cashOut)+')</span></div>';
+  h+='<div class="fs-row sub"><span>เงินสดสุทธิจากกิจกรรมดำเนินงาน</span><span class="fs-num" style="color:'+(netOps+fcfReturn>=0?'var(--green)':'var(--red)')+'">'+fmt(cashIn-cashOut)+'</span></div></div>';
+  h+='<div class="fs-sec"><div class="fs-title">กิจกรรมโอนคืน FCF</div>';
+  h+='<div class="fs-row ind"><span>โอนคืน FCF — unused funds</span><span class="fs-num" style="color:var(--red)">('+fmt(fcfReturn)+')</span></div>';
+  h+='<div class="fs-row sub"><span>เงินสดสุทธิโอนคืน</span><span class="fs-num" style="color:var(--red)">('+fmt(fcfReturn)+')</span></div></div>';
+  h+='<div style="height:1px;background:var(--border);margin:12px 0"></div>';
+  h+='<div class="fs-row ind"><span>เงินสดต้นงวด (1 Sep 2025)</span><span class="fs-num">'+fmt(cashBeg)+'</span></div>';
+  h+='<div class="fs-row tot ok"><span>เงินสดปลายงวด (30 Sep 2025)</span><span class="fs-num">'+fmt(cashEnd)+'</span></div>';
+  document.getElementById('cf-stmt').innerHTML=h;
+}
+
+// ═══ EXPENSE REPORT ═══
+function buildExpFilters(){
+  var cats={}; DB.expenses.forEach(function(e){cats[e.cat]=true;});
+  var csel=document.getElementById('er-filter-cat');
+  csel.innerHTML='<option value="">ทุกหมวด</option>';
+  Object.keys(cats).sort().forEach(function(c){
+    var a=getAcc(c);
+    csel.innerHTML+='<option value="'+c+'">'+c+(a?' - '+a.en.split(' - ')[0]:'')+'</option>';
+  });
+  var psel=document.getElementById('er-filter-proj');
+  psel.innerHTML='<option value="">ทุกโครงการ</option>';
+  DB.projects.forEach(function(p){psel.innerHTML+='<option value="'+p.id+'">'+p.nameEn+'</option>';});
+}
+function renderExpenseReport(){
+  var fcat=(document.getElementById('er-filter-cat')||{}).value||'';
+  var fproj=(document.getElementById('er-filter-proj')||{}).value||'';
+  var filtered=DB.expenses.filter(function(e){return(!fcat||e.cat===fcat)&&(!fproj||e.proj===fproj);});
+
+  // Summary by category
+  var catTotals={};
+  filtered.forEach(function(e){catTotals[e.cat]=(catTotals[e.cat]||0)+e.amount;});
+  var sh='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">';
+  Object.entries(catTotals).sort(function(a,b){return b[1]-a[1]}).forEach(function(e){
+    var acc=getAcc(e[0]);
+    sh+='<div style="background:var(--bg3);border-radius:8px;padding:10px;border:1px solid var(--border)">';
+    sh+='<div style="font-size:9px;font-family:var(--mono);color:var(--text3)">'+e[0]+'</div>';
+    sh+='<div style="font-size:11px;font-weight:500;margin:2px 0">'+((acc&&acc.en)||e[0])+'</div>';
+    sh+='<div style="font-size:13px;font-weight:700;font-family:var(--mono);color:var(--amber)">'+fmt(e[1])+'</div>';
+    sh+='</div>';
+  });
+  sh+='</div>';
+  document.getElementById('er-summary').innerHTML=sh;
+
+  var h=''; var total=0;
+  filtered.forEach(function(e){
+    total+=e.amount;
+    var acc=getAcc(e.cat);
+    var p=DB.projects.find(function(x){return x.id===e.proj;});
+    h+='<tr><td style="font-size:10px">'+fmtD(e.date)+'</td>';
+    h+='<td><span class="badge b-exp" style="font-size:9px">'+e.cat+'</span></td>';
+    h+='<td style="font-size:11px">'+e.desc+'</td>';
+    h+='<td class="td-r td-mono" style="color:var(--amber)">'+fmt(e.amount)+'</td>';
+    h+='<td style="font-size:10px;color:var(--text3)">'+e.details+'</td>';
+    h+='<td style="font-size:10px;color:var(--text3)">'+e.receipts+'</td>';
+    h+='<td class="td-code">'+e.jeRef+'</td></tr>';
+  });
+  document.getElementById('er-tbody').innerHTML=h||'<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:20px">ไม่มีรายการ</td></tr>';
+  document.getElementById('er-total').textContent=fmt(total);
+  document.getElementById('er-count').textContent=filtered.length+' รายการ';
+}
+
+// ═══ PETTY CASH ═══
+function renderPC(){
+  var tAdv=0,tSp=0,tRet=0;
+  var h='';
+  DB.advances.forEach(function(a){
+    tAdv+=a.advanced; tSp+=a.spent; tRet+=a.returned;
+    var out=a.advanced-a.spent-a.returned;
+    var status=out<=0.01?'<span class="badge b-inc">✓ ครบ</span>':'<span class="badge b-exp">ค้างคืน '+fmt(out)+'</span>';
+    h+='<tr>';
+    h+='<td style="font-size:11px;font-weight:500">'+a.person+'</td>';
+    h+='<td style="font-size:11px">'+a.purpose+'</td>';
+    h+='<td class="td-r td-mono" style="color:var(--accent)">'+fmt(a.advanced)+'</td>';
+    h+='<td class="td-r td-mono" style="color:var(--amber)">'+fmt(a.spent)+'</td>';
+    h+='<td class="td-r td-mono" style="color:var(--green)">'+fmt(a.returned)+'</td>';
+    h+='<td style="font-size:10px;color:var(--text3)">'+fmtD(a.dateAdv)+'</td>';
+    h+='<td style="font-size:10px;color:var(--text3)">'+(a.dateRet?fmtD(a.dateRet):'ยังไม่คืน')+'</td>';
+    h+='<td>'+status+'</td></tr>';
+  });
+  document.getElementById('pc-tbody').innerHTML=h;
+  document.getElementById('pc-total').textContent=fmt(tAdv);
+  document.getElementById('pc-spent').textContent=fmt(tSp);
+  document.getElementById('pc-returned').textContent=fmt(tRet);
+  document.getElementById('pc-outstanding').textContent=fmt(Math.max(0,tAdv-tSp-tRet));
+  document.getElementById('pc-foot-adv').textContent=fmt(tAdv);
+  document.getElementById('pc-foot-sp').textContent=fmt(tSp);
+  document.getElementById('pc-foot-ret').textContent=fmt(tRet);
+}
+
+// ═══ PROJECTS ═══
+function renderProjects(){
+  var projTotals={};
+  DB.expenses.forEach(function(e){projTotals[e.proj]=(projTotals[e.proj]||0)+e.amount;});
+  var h='<div class="g3">';
+  DB.projects.forEach(function(p){
+    var spent=projTotals[p.id]||0;
+    var items=DB.expenses.filter(function(e){return e.proj===p.id;});
+    h+='<div class="card">';
+    h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">';
+    h+='<div style="width:8px;height:8px;border-radius:50%;background:'+p.color+';flex-shrink:0"></div>';
+    h+='<div><div style="font-size:12px;font-weight:700;color:'+p.color+'">'+p.nameEn+'</div><div style="font-size:10px;color:var(--text3)">'+p.nameTh+'</div></div></div>';
+    h+='<div style="font-size:18px;font-weight:700;font-family:var(--mono);margin-bottom:6px">'+fmt(spent)+'</div>';
+    h+='<div style="font-size:10px;color:var(--text3);margin-bottom:10px">'+items.length+' รายการ</div>';
+    // Top 3 categories
+    var catT={};
+    items.forEach(function(e){catT[e.cat]=(catT[e.cat]||0)+e.amount;});
+    Object.entries(catT).sort(function(a,b){return b[1]-a[1]}).slice(0,4).forEach(function(e){
+      var acc=getAcc(e[0]);
+      var name=acc?acc.en.split(' - ')[0]:e[0];
+      var pct=spent?Math.round((e[1]/spent)*100):0;
+      h+='<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">';
+      h+='<div style="font-size:9px;font-family:var(--mono);color:var(--text3);width:32px">'+e[0]+'</div>';
+      h+='<div style="flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+p.color+'"></div></div>';
+      h+='<div style="font-size:9px;font-family:var(--mono);color:var(--text2);width:68px;text-align:right">'+fmt(e[1])+'</div></div>';
+    });
+    h+='</div>';
+  });
+  h+='</div>';
+  document.getElementById('proj-cards').innerHTML=h;
+}
+
+// ═══ JE MODAL ═══
+function openJEModal(){
+  var today=new Date().toISOString().split('T')[0];
+  document.getElementById('je-date').value=today;
+  document.getElementById('je-ref').value=jref(DB.jeCounter);
+  document.getElementById('je-desc').value='';
+  // Build project select
+  var psel=document.getElementById('je-proj');
+  psel.innerHTML='<option value="">— เลือก —</option>';
+  DB.projects.forEach(function(p){psel.innerHTML+='<option value="'+p.id+'">'+p.nameEn+'</option>';});
+  document.getElementById('je-lines').innerHTML='';
+  addJELine(); addJELine();
+  updateJETotals();
+  openOv('ov-je');
+}
+function addJELine(){
+  var div=document.createElement('div'); div.className='je-row';
+  var opts='<option value="">— เลือก —</option>'+DB.accounts.map(function(a){
+    return '<option value="'+a.code+'">'+a.code+' — '+a.en+'</option>';
+  }).join('');
+  div.innerHTML='<div class="je-cell"><select onchange="updateJETotals()" style="font-family:var(--mono);font-size:11px">'+opts+'</select></div>'+
+    '<div class="je-cell"><input type="text" placeholder="คำอธิบาย" oninput="updateJETotals()"></div>'+
+    '<div class="je-cell"><input type="number" class="mn" placeholder="0" min="0" oninput="updateJETotals()"></div>'+
+    '<div class="je-cell"><input type="number" class="mn" placeholder="0" min="0" oninput="updateJETotals()"></div>'+
+    '<div class="je-cell" style="text-align:center"><button onclick="this.closest(\'.je-row\').remove();updateJETotals()" style="background:none;border:none;color:var(--text3);cursor:pointer">✕</button></div>';
+  document.getElementById('je-lines').appendChild(div);
+}
+function updateJETotals(){
+  var rows=document.querySelectorAll('#je-lines .je-row');
+  var tDr=0,tCr=0;
+  rows.forEach(function(r){
+    var ins=r.querySelectorAll('input[type="number"]');
+    tDr+=parseFloat(ins[0].value)||0; tCr+=parseFloat(ins[1].value)||0;
+  });
+  document.getElementById('jf-dr').textContent=fmt(tDr);
+  document.getElementById('jf-cr').textContent=fmt(tCr);
+  var ind=document.getElementById('je-bal-ind');
+  if(!tDr&&!tCr){ind.innerHTML='';return;}
+  var diff=Math.abs(tDr-tCr);
+  ind.innerHTML=diff<0.01?'<div class="bal-ok">✓ สมดุล — Dr = Cr = '+fmt(tDr)+'</div>':'<div class="bal-err">✗ ไม่สมดุล — ผลต่าง '+fmt(diff)+'</div>';
+}
+function saveJE(){
+  var date=document.getElementById('je-date').value;
+  var ref=document.getElementById('je-ref').value;
+  var proj=document.getElementById('je-proj').value;
+  var type=document.getElementById('je-type').value;
+  var desc=document.getElementById('je-desc').value.trim();
+  if(!date||!desc){toast('กรุณากรอกวันที่และคำอธิบาย','err');return;}
+  var lines=[]; var tDr=0,tCr=0;
+  document.querySelectorAll('#je-lines .je-row').forEach(function(r){
+    var sel=r.querySelector('select');
+    var ins=r.querySelectorAll('input[type="number"]');
+    var dr=parseFloat(ins[0].value)||0, cr=parseFloat(ins[1].value)||0;
+    if(sel.value&&(dr||cr)){lines.push({code:sel.value,dr,cr});tDr+=dr;tCr+=cr;}
+  });
+  if(!lines.length){toast('กรุณาเพิ่มรายการ','err');return;}
+  if(Math.abs(tDr-tCr)>0.01){toast('รายการไม่สมดุล Dr≠Cr','err');return;}
+  addJE0({date,ref,type,proj,desc,lines});
+  closeOv('ov-je');
+  toast('บันทึก '+ref+' เรียบร้อย','ok');
+  renderJEList(); renderDash();
+}
+
+// ═══ EXPENSE QUICK MODAL ═══
+function openExpenseModal(){
+  var today=new Date().toISOString().split('T')[0];
+  document.getElementById('exp-date').value=today;
+  // Build category select
+  var csel=document.getElementById('exp-cat');
+  csel.innerHTML=DB.accounts.filter(function(a){return a.type===5;}).map(function(a){
+    return '<option value="'+a.code+'">'+a.code+' — '+a.en+'</option>';
+  }).join('');
+  var psel=document.getElementById('exp-proj');
+  psel.innerHTML='<option value="">General</option>';
+  DB.projects.forEach(function(p){psel.innerHTML+='<option value="'+p.id+'">'+p.nameEn+'</option>';});
+  updateExpPreview(); openOv('ov-expense');
+}
+function updateExpPreview(){
+  var cat=(document.getElementById('exp-cat')||{}).value||'5900';
+  var from=(document.getElementById('exp-from')||{}).value||'1100';
+  var amount=parseFloat((document.getElementById('exp-amount')||{}).value)||0;
+  var ca=getAcc(cat), fa=getAcc(from);
+  var h='<div style="display:grid;grid-template-columns:40px 1fr 100px 100px;gap:6px;font-family:var(--mono);font-size:10px">';
+  h+='<span style="color:var(--text3)">Dr.</span><span style="color:var(--accent)">'+(ca?ca.code+' '+ca.en:'')+'</span><span style="color:var(--accent)">'+fmt(amount)+'</span><span></span>';
+  h+='<span style="color:var(--text3)">Cr.</span><span style="color:var(--red);padding-left:14px">'+(fa?fa.code+' '+fa.en:'')+'</span><span></span><span style="color:var(--red)">'+fmt(amount)+'</span></div>';
+  var el=document.getElementById('exp-preview-lines');
+  if(el) el.innerHTML=h;
+}
+function saveExpense(){
+  var date=document.getElementById('exp-date').value;
+  var cat=document.getElementById('exp-cat').value;
+  var proj=document.getElementById('exp-proj').value||'GENERAL';
+  var desc=document.getElementById('exp-desc').value.trim();
+  var amount=parseFloat(document.getElementById('exp-amount').value)||0;
+  var from=document.getElementById('exp-from').value;
+  var details=document.getElementById('exp-details').value;
+  var receipts=document.getElementById('exp-receipts').value;
+  if(!date||!desc||!amount){toast('กรุณากรอกข้อมูลให้ครบ','err');return;}
+  var ref=jref(DB.jeCounter);
+  addJE0({date,ref,type:'expense',proj,desc:desc+(details?' ('+details+')':''),
+    lines:[{code:cat,dr:amount,cr:0},{code:from,dr:0,cr:amount}]});
+  DB.expenses.push({date,cat,desc,amount,details,receipts,proj,jeRef:ref});
+  closeOv('ov-expense');
+  toast('บันทึกค่าใช้จ่าย '+ref+' เรียบร้อย','ok');
+  renderExpenseReport(); renderDash();
+}
+
+// ═══ PETTY CASH MODAL ═══
+function openPCModal(){
+  var today=new Date().toISOString().split('T')[0];
+  document.getElementById('pc-date-adv').value=today;
+  document.getElementById('pc-date-ret').value='';
+  openOv('ov-pc');
+}
+function savePC(){
+  var person=document.getElementById('pc-person').value.trim();
+  var purpose=document.getElementById('pc-purpose').value.trim();
+  var adv=parseFloat(document.getElementById('pc-adv').value)||0;
+  var spent=parseFloat(document.getElementById('pc-spent-inp').value)||0;
+  var ret=parseFloat(document.getElementById('pc-ret-inp').value)||0;
+  var dateAdv=document.getElementById('pc-date-adv').value;
+  var dateRet=document.getElementById('pc-date-ret').value;
+  if(!person||!adv){toast('กรุณากรอกชื่อและจำนวน','err');return;}
+  DB.advances.push({person,purpose,advanced:adv,spent,returned:ret,dateAdv,dateRet});
+  closeOv('ov-pc'); toast('บันทึกสำรองจ่ายเรียบร้อย','ok'); renderPC();
+}
+
+// ═══ COA MODAL ═══
+function openCoaModal(code){
+  ['coa-code','coa-en','coa-th','coa-note'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('coa-opening').value='0';
+  if(code){var a=getAcc(code);if(a){document.getElementById('coa-code').value=a.code;document.getElementById('coa-type').value=a.type;document.getElementById('coa-en').value=a.en;document.getElementById('coa-th').value=a.th;document.getElementById('coa-opening').value=a.opening||0;document.getElementById('coa-note').value=a.note||'';}}
+  openOv('ov-coa');
+}
+function editCoA(code){openCoaModal(code);}
+function saveCoA(){
+  var code=document.getElementById('coa-code').value.trim();
+  var type=parseInt(document.getElementById('coa-type').value);
+  var en=document.getElementById('coa-en').value.trim();
+  var th=document.getElementById('coa-th').value.trim();
+  var opening=parseFloat(document.getElementById('coa-opening').value)||0;
+  var note=document.getElementById('coa-note').value.trim();
+  if(!code||!en){toast('กรุณากรอกรหัสและชื่อ','err');return;}
+  var ex=getAcc(code);
+  if(ex){ex.type=type;ex.en=en;ex.th=th;ex.opening=opening;ex.note=note;toast('แก้ไขบัญชี '+code+' เรียบร้อย','ok');}
+  else{DB.accounts.push({code,type,en,th,opening,note});DB.accounts.sort(function(a,b){return a.code.localeCompare(b.code)});toast('เพิ่มบัญชี '+code+' เรียบร้อย','ok');}
+  closeOv('ov-coa'); renderCoA();
+}
+
+// ═══ PROJECT MODAL ═══
+function openProjModal(){openOv('ov-proj');}
+function saveProject(){
+  var en=document.getElementById('proj-name-en').value.trim();
+  var th=document.getElementById('proj-name-th').value.trim();
+  var budget=parseFloat(document.getElementById('proj-budget').value)||0;
+  var color=document.getElementById('proj-color').value;
+  if(!en){toast('กรุณากรอกชื่อโครงการ','err');return;}
+  var id=en.toUpperCase().replace(/\s+/g,'_').substring(0,12);
+  DB.projects.push({id,nameEn:en,nameTh:th,budget,color});
+  closeOv('ov-proj'); toast('เพิ่มโครงการเรียบร้อย','ok'); renderProjects();
+}
+
+// ═══ HELPERS ═══
+function openOv(id){document.getElementById(id).classList.add('open');}
+function closeOv(id){document.getElementById(id).classList.remove('open');}
+function toast(msg,cls){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+(cls||'');
+  t.style.display='block'; setTimeout(function(){t.style.display='none';},3000);
+}
+document.querySelectorAll('.overlay').forEach(function(ov){
+  ov.addEventListener('click',function(e){if(e.target===ov) ov.classList.remove('open');});
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='exp-cat'||e.target.id==='exp-from') updateExpPreview();
+});
+
+// ═══ INIT ═══
+seed();
+renderDash();
+updateExpPreview();
+</script>
+</body>
+</html>
